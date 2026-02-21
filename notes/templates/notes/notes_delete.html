@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+        <P>Are you sure you want to delete "{{ note.title }}"?</P>
+        <p>This action cannot be undone.</p>
+        <input type="submit" value="Confirm" class="btn btn-danger">
+        <a href="{% url 'notes_list' %}">No, go back</a>
+    </form>
+{% endblock %}

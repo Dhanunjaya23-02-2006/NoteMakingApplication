@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.text.label_tag }}
+        {{ form.text }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+{% if form.errors %}
+    <div class="alert alert-danger my-5">
+        {{ form.errors.title.as_text }}
+    </div>
+{% endif %}
+<a href="{% url 'notes_list' %}" class="btn btn-secondary my-5">Cancel</a>
+
+
+{% endblock %}
